@@ -1,0 +1,90 @@
+{
+  "data": [
+    {
+      "title": "Freight Brokerage",
+      "summary": "Manual freight operations creating bottlenecks across dispatch, tracking, and customer communications.",
+      "problem": "A mid-size freight brokerage was scaling quickly, but operations relied heavily on manual coordination across dispatch, tracking updates, and customer communication. Dispatchers spent hours on repetitive tasks instead of managing exceptions and building carrier relationships. This created bottlenecks, missed status updates, overwhelmed staff, and linear hiring growth tied directly to shipment volume.",
+      "solution": {
+        "overview": "Designed and deployed an intelligent automation layer across the core freight workflow.",
+        "features": [
+          "Automated order intake and request parsing",
+          "Carrier matching and dispatch instruction generation",
+          "Real-time shipment status tracking",
+          "Proactive exception flagging",
+          "Automated customer notifications",
+          "Exception-handling module with severity triage and escalation"
+        ]
+      },
+      "results": {
+        "capacityRecoveredPerDispatcherPerDay": "3hrs+",
+        "manualStatusUpdatesRequired": 0,
+        "deploymentTimeline": "4 weeks"
+      },
+      "highlights": [
+        "Automated order intake, carrier matching, and dispatch generation",
+        "Real-time status tracking with proactive exception alerts",
+        "Decoupled headcount growth from shipment volume"
+      ],
+      "outcome": "Dispatchers regained productive time for carrier negotiations and client relationships. Customers received proactive real-time updates, and the business eliminated the need to scale headcount linearly with shipment volume."
+    },
+    {
+      "title": "Hospitality Group",
+      "summary": "Guest operations run through spreadsheets, WhatsApp groups, and disconnected systems with no centralized visibility.",
+      "problem": "A multi-property hospitality group managing vacation rentals across Dubai had fragmented operations. Guest communication was spread across WhatsApp, Airbnb, and Booking.com, while reservation data, property details, escalations, and sales tracking lived in disconnected tools. Staff manually coordinated everything, leading to inefficiencies, missed issues, and poor scalability.",
+      "solution": {
+        "overview": "Built a complete guest operations platform managing the full guest lifecycle across all properties.",
+        "features": [
+          "Unified guest operations dashboard",
+          "AI concierge across WhatsApp, Airbnb, and Booking.com",
+          "Per-property knowledge bases",
+          "Conversational booking assistance",
+          "Multi-level escalation workflows",
+          "Automated guest journey messaging",
+          "Reservation, case, and sales management dashboards",
+          "Multi-tenant architecture",
+          "Integrations with property management and booking systems"
+        ]
+      },
+      "results": {
+        "guestCommunicationAutomated": "80%",
+        "channelsUnified": 3,
+        "availability": "24/7"
+      },
+      "highlights": [
+        "Full SaaS platform managing the guest lifecycle",
+        "AI concierge with specialized sub-agents",
+        "Configurable escalation workflows",
+        "Automated pre-arrival to post-departure messaging",
+        "Operations and sales dashboards",
+        "Seamless PMS and booking integrations"
+      ],
+      "outcome": "The platform replaced spreadsheets, group chats, and disconnected tools with a centralized system. Over 80% of guest communication became automated, operations gained real-time visibility, and the company could scale properties without proportionally increasing staff."
+    },
+    {
+      "title": "Industrial Supplier",
+      "summary": "Supplier and customer communication scattered across WhatsApp, calls, and email.",
+      "problem": "An industrial supplier managing hundreds of SKUs across suppliers and customers struggled with fragmented communication channels. Orders, confirmations, and updates happened across WhatsApp, email, and phone calls, creating operational inefficiencies, slow response times, and frequent errors.",
+      "solution": {
+        "overview": "Built a unified communication layer combining WhatsApp automation and a Voice AI agent.",
+        "features": [
+          "WhatsApp automation for order placement and status inquiries",
+          "Voice AI agent for phone-based interactions",
+          "Automated order confirmations and delivery updates",
+          "Centralized communication logging",
+          "Structured and searchable operational data"
+        ]
+      },
+      "results": {
+        "sourceOfTruth": 1,
+        "channelsConsolidated": "3→1",
+        "manualDataEntryReduction": "60%+"
+      },
+      "highlights": [
+        "WhatsApp automation for order workflows",
+        "Voice AI handling supplier and customer calls",
+        "All communications centralized and searchable"
+      ],
+      "outcome": "The company established a single source of truth for all orders and supply chain updates. Customers received instant confirmations and updates, while the operations team shifted from chasing information to managing exceptions. Manual entry errors dropped significantly, and the system scaled efficiently with increasing order volume."
+    }
+  ]
+}
