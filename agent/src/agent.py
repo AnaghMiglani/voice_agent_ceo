@@ -7,7 +7,7 @@ import logging
 import asyncio
 from dataclasses import dataclass, asdict, is_dataclass
 from dotenv import load_dotenv
-from tools.get_prev_work import main as get_prev_work
+from tools.get_prev_work import get_previous_work
 from livekit import rtc
 from livekit.agents import (
     Agent,
@@ -284,7 +284,7 @@ Contact information:
 
 (or something similar)""",
                 delete_room=False,
-            ), get_prev_work],
+            ), get_previous_work],
         )
     async def on_enter(self):
         greeting_instructions = ""
