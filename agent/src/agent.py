@@ -31,6 +31,15 @@ from livekit.plugins import (
 )
 from livekit.plugins.turn_detector.multilingual import MultilingualModel
 
+try:
+    with open("prompts/system.md", "r") as f:
+        system_md = f.read()
+except Exception as e:
+    print(f"Error reading system.md: {e}")
+    system_md = None
+# with open("prompts/work.md", "r") as f:
+#     work_md = f.read()
+
 logger = logging.getLogger("agent-CEO-1")
 
 load_dotenv(".env.local")
@@ -258,6 +267,8 @@ Contact information:
 * Phone: plus nine seven one, five eight, two eight four, nine nine eight five
 * Headquarters: Sharjah Media City, Sharjah, United Arab Emirates
 """
+        if system_md:
+            self._agent_instructions=system_md
         super().__init__(
             instructions="",
             tools=[EndCallTool(
