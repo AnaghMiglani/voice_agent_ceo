@@ -1,0 +1,17 @@
+[
+    {
+        "user_details": {
+            "full_name": "Raj Malik",
+            "email": "raj@gmail.com"
+        },
+        "company_details": {
+            "company_name": "Anthropic",
+            "designation": "Developer",
+            "industry_type": null
+        },
+        "work": {
+            "work_needed": "WhatsApp Assistant for guiding developers on API plans.",
+            "features_needed": "Voice AI Assistant for user queries, automated responses, dynamic plan recommendations."
+        }
+    }
+]

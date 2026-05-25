@@ -335,6 +335,7 @@ Contact information:
     async def _finish_data_collection(self, task_results):
         """Serialize results, speak goodbye, and end the session."""
         serialized = _to_json_serializable(task_results)
+        await send_webhook(serialized)
         get_job_context().proc.userdata["dc_results"] = serialized
         end_instructions = """Thank you for your time. I’ve shared your details with the Maneuver team, and someone will follow up with you shortly. Have a great day.
 
@@ -400,6 +401,20 @@ def prewarm(proc: JobProcess):
 
 server.setup_fnc = prewarm
 
+import aiohttp
+
+async def send_webhook(data):
+    webhook_url="http://127.0.0.1:8000/webhook"
+
+    async with aiohttp.ClientSession() as session:
+        async with session.post(
+            webhook_url,
+            json=data,
+        ) as response:
+            print("Webhook status:", response.status)
+            print(await response.text())
+
+
 @server.rtc_session(agent_name="CEO-1")
 async def entrypoint(ctx: JobContext):
     session = AgentSession(
@@ -427,6 +442,8 @@ async def entrypoint(ctx: JobContext):
             ),
         ),
     )
+
+
 
 
 if __name__ == "__main__":
