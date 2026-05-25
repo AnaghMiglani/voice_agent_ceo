@@ -2,6 +2,7 @@ import logging
 import asyncio
 from dataclasses import dataclass, asdict, is_dataclass
 from dotenv import load_dotenv
+from tools.get_prev_work import main as get_prev_work
 from livekit import rtc
 from livekit.agents import (
     Agent,
@@ -261,9 +262,11 @@ Contact information:
             instructions="",
             tools=[EndCallTool(
                 extra_description="""""",
-                end_instructions="""Thank the user for their time and say goodbye.""",
+                end_instructions="""Thank you for your time. I’ve shared your details with the Maneuver team, and someone will follow up with you shortly. Have a great day.
+
+(or something similar)""",
                 delete_room=False,
-            )],
+            ), get_prev_work],
         )
     async def on_enter(self):
         greeting_instructions = ""
@@ -315,7 +318,9 @@ Contact information:
         """Serialize results, speak goodbye, and end the session."""
         serialized = _to_json_serializable(task_results)
         get_job_context().proc.userdata["dc_results"] = serialized
-        end_instructions = """Thank the user for their time and say goodbye."""
+        end_instructions = """Thank you for your time. I’ve shared your details with the Maneuver team, and someone will follow up with you shortly. Have a great day.
+
+(or something similar)"""
 
         summary_task: asyncio.Task | None = None
 
