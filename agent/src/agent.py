@@ -1,3 +1,8 @@
+import sys
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 import logging
 import asyncio
 from dataclasses import dataclass, asdict, is_dataclass
@@ -31,8 +36,10 @@ from livekit.plugins import (
 )
 from livekit.plugins.turn_detector.multilingual import MultilingualModel
 
+
+
 try:
-    with open("prompts/system.md", "r") as f:
+    with open("prompts/system.md", encoding="utf-8") as f:
         system_md = f.read()
 except Exception as e:
     print(f"Error reading system.md: {e}")
@@ -42,7 +49,7 @@ except Exception as e:
 
 logger = logging.getLogger("agent-CEO-1")
 
-load_dotenv(".env.local")
+load_dotenv("agent/.env.local")
 
 def _to_json_serializable(obj):
     """Convert dataclasses and nested structures to JSON-serializable form."""
