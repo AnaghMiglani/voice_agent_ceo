@@ -1,3 +1,67 @@
+# How to Run
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Python 3.12+
+- Node.js
+- `pnpm`
+- `uv`
+
+---
+
+### Environment Setup
+
+Create a `.env.local` file in both:
+
+- `agent/`
+- `frontend_voice/`
+
+Use the provided `.env.example` files as reference.
+
+---
+
+### Start the Project
+
+Open **3 separate terminals**.
+
+---
+
+### 1. Run the Agent
+
+```bash
+cd agent
+
+uv sync
+
+uv run src/agent.py dev
+```
+
+---
+
+### 2. Run the FastAPI Webhook
+
+```bash
+cd webhook
+
+uv sync
+
+uvicorn main:app --reload
+```
+
+---
+
+### 3. Run the Frontend
+
+```bash
+cd frontend_voice
+
+pnpm install
+
+pnpm run dev
+```
+
 # Architecture
 
 ## Stack
@@ -5,7 +69,7 @@
 - **Frontend:** React
 
 ## Voice Pipeline
-- **STT:** AssemblyAI Universal Streaming (`assemblyai/u3-rt-pro`)
+- **STT:** AssemblyAI Universal-3 Pro Streaming (`assemblyai/u3-rt-pro`)
 - **LLM:** OpenAI GPT-4o-mini
 - **TTS:** Cartesia Sonic-3 (`sameer`, en-IN)
 
